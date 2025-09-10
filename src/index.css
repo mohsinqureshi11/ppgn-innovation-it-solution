@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-theme-alice: #F0F8FF;
+    --color-theme-jordy: #7EB6FF;
+    --color-theme-periwinkle1: #CCCCFF;
+    --color-theme-periwinkle2: #AAAAFF;
+    --color-theme-periwinkle3: #8888FF;
+    --color-theme-lavender1: #E6E6FA;
+    --color-theme-lavender2: #D8BFD8;
+    --color-theme-purple: #9370DB;
+    --color-theme-pink: #FF69B4;
+    --color-theme-orange: #FFA500;
+    --color-theme-yellow: #FFD700;
+  }
+}
+
+/* === Custom Animations === */
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* === Scrollbar Hide === */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* === Gradient Background Animation === */
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 8s ease infinite;
+}
+
+/* === Glow Effects === */
+.glow-effect {
+  position: relative;
+}
+
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  background: linear-gradient(45deg, var(--color-theme-purple), var(--color-theme-pink), var(--color-theme-orange));
+  filter: blur(15px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.glow-effect:hover::after {
+  opacity: 0.7;
+}
+
+/* === Hover Transitions === */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* === Card Styles === */
+.theme-card {
+  @apply relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md shadow-xl border border-white/20 transition-all duration-300;
+}
+
+.theme-card-hover {
+  @apply hover:shadow-theme-purple/30 hover:border-theme-lavender1/50;
+}
+
+/* === Button Styles === */
+.theme-button {
+  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-gradient-to-r from-theme-periwinkle1 to-theme-jordy text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1;
+}
+
+.theme-button-outline {
+  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-transparent border border-theme-jordy text-theme-jordy font-medium shadow-md hover:shadow-lg hover:bg-theme-jordy/10 transition-all duration-300;
+}
