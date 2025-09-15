@@ -64,11 +64,12 @@ const ThemeCarousel = () => {
   }, []);
 
   const handleImageLoad = (e) => {
-    const slide = slides[index];
-    if (slide.type === 'theme') {
-      const palette = extractPaletteFromImage(e.target);
-      setThemeFromPalette(palette);
-    }
+    // Disabled automatic theme changes based on images
+    // const slide = slides[index];
+    // if (slide.type === 'theme') {
+    //   const palette = extractPaletteFromImage(e.target);
+    //   setThemeFromPalette(palette);
+    // }
   };
 
   return (

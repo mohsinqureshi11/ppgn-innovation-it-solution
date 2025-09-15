@@ -18,6 +18,9 @@ import {
   MessageCircle,
   PhoneCall,
   Menu,
+  Phone,
+  Mail,
+  MapPin,
   X,
   Home,
 } from "lucide-react";
@@ -48,7 +51,7 @@ const SideNav = () => {
       {/* === Toggle Button for Mobile === */}
       <button
         type="button"
-        className="fixed top-16 left-4 z-50 bg-gradient-to-r from-theme-periwinkle1 to-theme-jordy p-2 rounded-lg text-white shadow-lg lg:hidden"
+        className="fixed top-16 left-4 z-50 bg-gradient-to-r from-theme-sage to-theme-medium-sage p-2 rounded-lg text-theme-white shadow-lg lg:hidden"
       >
         <Menu size={22} />
       </button>
@@ -101,113 +104,251 @@ const Hero = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-theme-alice to-theme-lavender1 dark:from-gray-900 dark:to-gray-800">
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-theme-white to-theme-cream dark:from-theme-black dark:to-theme-dark">
       {/* Animated Background */}
+      <div className="absolute inset-0 bg-theme-black/20 dark:bg-theme-black/40 z-0"></div>
+      
+      {/* Enhanced Animated Background Blobs with AOS */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-1/2 -right-1/4 w-full h-full bg-gradient-to-r from-theme-lavender1/30 to-theme-periwinkle3/30 dark:from-theme-periwinkle3/10 dark:to-theme-jordy/10 rounded-full filter blur-3xl animate-blob"></div>
-        <div className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-gradient-to-r from-theme-periwinkle3/30 to-theme-jordy/30 dark:from-theme-periwinkle2/10 dark:to-theme-jordy/10 rounded-full filter blur-3xl animate-blob animation-delay-2000"></div>
-        <div className="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-gradient-to-r from-theme-jordy/30 to-theme-lavender1/30 dark:from-theme-jordy/10 dark:to-theme-alice/10 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
+        <div 
+          className="absolute -top-1/2 -right-1/4 w-full h-full bg-gradient-to-r from-theme-sage/30 to-theme-medium-sage/30 dark:from-theme-sage/10 dark:to-theme-medium-sage/10 rounded-full filter blur-3xl animate-blob"
+          data-aos="fade"
+          data-aos-duration="1000"
+          data-aos-easing="ease-out-cubic"
+        ></div>
+        <div 
+          className="absolute -bottom-1/4 -left-1/4 w-full h-full bg-gradient-to-r from-theme-medium-sage/30 to-theme-mint/30 dark:from-theme-medium-sage/10 dark:to-theme-mint/10 rounded-full filter blur-3xl animate-blob animation-delay-1000"
+          data-aos="fade"
+          data-aos-duration="1000"
+          data-aos-delay="100"
+          data-aos-easing="ease-out-cubic"
+        ></div>
+        <div 
+          className="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-gradient-to-r from-theme-mint/30 to-theme-cream/30 dark:from-theme-mint/10 dark:to-theme-cream/10 rounded-full filter blur-3xl animate-blob animation-delay-2000"
+          data-aos="fade"
+          data-aos-duration="1000"
+          data-aos-delay="200"
+          data-aos-easing="ease-out-cubic"
+        ></div>
       </div>
-      <motion.div
-        className="relative z-10 text-center px-6 max-w-6xl"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <h1
-          className="text-6xl sm:text-7xl lg:text-8xl font-black mb-6 leading-tight"
-          data-aos="fade-up"
-        >
-          <span className="block bg-gradient-to-r from-theme-periwinkle1 to-theme-jordy bg-clip-text text-transparent">
-            PPGN
-          </span>
-          <span className="block text-4xl sm:text-5xl lg:text-6xl font-light text-gray-100 mt-2">
-            Innovation IT Solution
-          </span>
-        </h1>
 
-        <p
-          className="text-xl sm:text-2xl text-gray-200 mb-12 max-w-4xl mx-auto leading-relaxed"
-          data-aos="fade-up"
-          data-aos-delay="300"
-        >
-          We turn your ideas into{" "}
-          <span className="text-theme-jordy font-semibold">powerful apps</span>,{" "}
-          <span className="text-theme-periwinkle1 font-semibold">modern websites</span>,
-          and{" "}
-          <span className="text-theme-lavender1 font-semibold">
-            digital solutions
-          </span>
-          .
-        </p>
-
-        <div
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-          data-aos="fade-up"
-          data-aos-delay="600"
-        >
-          <button
-            onClick={() => navigate("/contact")}
-            className="group relative bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 hover:from-theme-periwinkle1 hover:to-theme-jordy px-10 py-5 rounded-2xl shadow-2xl flex items-center gap-3 font-bold text-lg"
+      <div className="relative z-10 text-center px-6 max-w-6xl w-full">
+        {/* Main Heading with Staggered Animation */}
+        <div className="overflow-hidden">
+          <h1 
+            className="text-6xl sm:text-7xl lg:text-8xl font-black mb-6 leading-tight"
+            data-aos="fade-up"
+            data-aos-duration="600"
+            data-aos-easing="ease-out-cubic"
           >
-            <span>Start Now</span>
-            <ArrowRight size={24} />
-          </button>
-
-          <button
-            onClick={() => navigate("/portfolio")}
-            className="border-2 border-theme-alice/60 hover:border-theme-alice px-10 py-5 rounded-2xl font-bold text-lg text-theme-alice hover:bg-theme-alice/10 transition-colors"
-          >
-            View Our Work
-          </button>
+            <span className="block bg-gradient-to-r from-theme-dark-sage via-theme-sage to-theme-medium-sage bg-clip-text text-transparent"
+                  data-aos="fade-up"
+                  data-aos-duration="500"
+                  data-aos-delay="50"
+                  data-aos-easing="ease-out-cubic">
+              PPGN
+            </span>
+            <span className="block text-4xl sm:text-5xl lg:text-6xl font-light text-theme-dark dark:text-theme-cream mt-2"
+                  data-aos="fade-up"
+                  data-aos-duration="500"
+                  data-aos-delay="150"
+                  data-aos-easing="ease-out-cubic">
+              Innovation IT Solution
+            </span>
+          </h1>
         </div>
-      </motion.div>
+
+        {/* Animated Tagline */}
+        <div className="overflow-hidden">
+          <p
+            className="text-xl sm:text-2xl text-gray-200 mb-12 max-w-4xl mx-auto leading-relaxed"
+            data-aos="fade-up"
+            data-aos-duration="500"
+            data-aos-delay="200"
+            data-aos-easing="ease-out-cubic"
+          >
+            We turn your ideas into{" "}
+            <span className="text-theme-sage font-semibold" 
+                  data-aos="fade-up" 
+                  data-aos-duration="400"
+                  data-aos-delay="250"
+                  data-aos-easing="ease-out-cubic">powerful apps</span>,{" "}
+            <span className="text-theme-medium-sage font-semibold" 
+                  data-aos="fade-up" 
+                  data-aos-duration="400"
+                  data-aos-delay="300"
+                  data-aos-easing="ease-out-cubic">modern websites</span>,
+            and{" "}
+            <span className="text-theme-dark-sage font-semibold" 
+                  data-aos="fade-up" 
+                  data-aos-duration="400"
+                  data-aos-delay="350"
+                  data-aos-easing="ease-out-cubic">
+              digital solutions
+            </span>
+            .
+          </p>
+        </div>
+
+        {/* Animated CTA Buttons */}
+        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <motion.div
+            data-aos="fade-up"
+            data-aos-delay="300"
+            data-aos-duration="500"
+            data-aos-easing="ease-out-cubic"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <button
+              onClick={() => navigate("/contact")}
+              className="group relative bg-gradient-to-r from-theme-sage to-theme-medium-sage hover:from-theme-dark-sage hover:to-theme-sage px-10 py-5 rounded-2xl shadow-glass hover:shadow-glass-hover flex items-center gap-3 font-bold text-lg text-theme-white w-full sm:w-auto"
+            >
+              <span>Start Now</span>
+              <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform duration-300" />
+            </button>
+          </motion.div>
+
+          <motion.div
+            data-aos="fade-up"
+            data-aos-delay="400"
+            data-aos-duration="500"
+            data-aos-easing="ease-out-cubic"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <button
+              onClick={() => navigate("/portfolio")}
+              className="border-2 border-theme-sage/30 hover:border-theme-sage/60 px-10 py-5 rounded-2xl font-bold text-lg text-theme-dark dark:text-theme-cream hover:bg-theme-sage/10 transition-all duration-300 w-full sm:w-auto"
+            >
+              View Our Work
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Animated Stats */}
+        <div 
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-4xl mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="500"
+          data-aos-easing="ease-out-cubic"
+        >
+          {[
+            { number: '50+', label: 'Projects Completed' },
+            { number: '98%', label: 'Client Satisfaction' },
+            { number: '10+', label: 'Years Experience' },
+            { number: '100%', label: 'Support' }
+          ].map((stat, index) => (
+            <div 
+              key={index} 
+              className="text-center"
+              data-aos="fade-up"
+              data-aos-delay={600 + (index * 50)}
+              data-aos-easing="ease-out-cubic"
+            >
+              <div className="text-3xl md:text-4xl font-bold text-theme-dark dark:text-theme-cream">
+                {stat.number}
+              </div>
+              <p className="text-sm md:text-base text-gray-300 dark:text-gray-400 mt-2">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Scroll Indicator */}
+        <div 
+          className="absolute bottom-10 left-0 right-0 flex justify-center"
+          data-aos="fade-up"
+          data-aos-delay="800"
+          data-aos-offset="-200"
+          data-aos-easing="ease-out-cubic"
+        >
+          <div className="group flex flex-col items-center cursor-pointer">
+            <span className="text-sm text-gray-400 dark:text-gray-500 mb-2 group-hover:text-theme-sage transition-colors">
+              Scroll Down
+            </span>
+            <div className="w-10 h-16 border-2 border-gray-400 dark:border-gray-600 rounded-full flex justify-center p-2 group-hover:border-theme-sage transition-colors">
+              <div className="w-1 h-6 bg-theme-sage rounded-full animate-bounce"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
 
 // === About Section ===
 const About = () => (
-  <section id="about" className="py-20 bg-theme-alice text-theme-periwinkle3">
+  <section id="about" className="py-20 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
     <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
-      <div data-aos="fade-right">
-        <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 bg-clip-text text-transparent">
+      <div 
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+      >
+        <h2 className="text-4xl font-bold mb-6 bg-gradient-to-r from-theme-dark-sage to-theme-sage bg-clip-text text-transparent">
           About Us
         </h2>
-        <p className="text-theme-periwinkle3/90 text-lg leading-relaxed">
+        <p className="text-theme-dark/90 dark:text-theme-cream/90 text-lg leading-relaxed">
           We are a leading IT company delivering top-notch digital solutions for
           startups, enterprises, and global brands. Our mission is to accelerate
           digital transformation with innovative technology and design.
         </p>
         <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-theme-jordy/10">
-              <CheckCircle className="w-6 h-6 text-theme-jordy" />
+          <motion.div 
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.3 }}
+            viewport={{ once: true }}
+          >
+            <div className="p-2 rounded-full bg-theme-sage/10">
+              <CheckCircle className="w-6 h-6 text-theme-sage" />
             </div>
-            <span className="text-theme-periwinkle3">Expert Team</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-theme-periwinkle1/10">
-              <CheckCircle className="w-6 h-6 text-theme-periwinkle1" />
+            <span className="text-theme-dark dark:text-theme-cream">Expert Team</span>
+          </motion.div>
+          <motion.div 
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.4 }}
+            viewport={{ once: true }}
+          >
+            <div className="p-2 rounded-full bg-theme-medium-sage/10">
+              <CheckCircle className="w-6 h-6 text-theme-medium-sage" />
             </div>
-            <span className="text-theme-periwinkle3">Cutting-edge Technology</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-theme-periwinkle3/10">
-              <CheckCircle className="w-6 h-6 text-theme-periwinkle3" />
+            <span className="text-theme-dark dark:text-theme-cream">Cutting-edge Technology</span>
+          </motion.div>
+          <motion.div 
+            className="flex items-center gap-3"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <div className="p-2 rounded-full bg-theme-dark-sage/10">
+              <CheckCircle className="w-6 h-6 text-theme-dark-sage" />
             </div>
-            <span className="text-theme-periwinkle3">Client-Centric Approach</span>
-          </div>
+            <span className="text-theme-dark dark:text-theme-cream">Client-Centric Approach</span>
+          </motion.div>
         </div>
       </div>
-      <div data-aos="fade-left" className="relative">
-        <div className="absolute -inset-4 bg-gradient-to-br from-theme-jordy/20 to-theme-periwinkle3/20 rounded-2xl -z-10"></div>
+      <motion.div 
+        className="relative"
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        viewport={{ once: true }}
+      >
+        <div className="absolute -inset-4 bg-gradient-to-br from-theme-sage/20 to-theme-medium-sage/20 rounded-2xl -z-10"></div>
         <img
           src="https://images.unsplash.com/photo-1521791136064-7986c2920216"
           alt="About"
           className="rounded-2xl shadow-xl w-full h-auto"
         />
-      </div>
+      </motion.div>
     </div>
   </section>
 );
@@ -240,7 +381,7 @@ const PhoneShowcase = () => {
   }, []);
 
   return (
-    <section id="phone-showcase" className="py-20 bg-gradient-to-br from-theme-lavender1 to-theme-alice">
+    <section id="phone-showcase" className="py-20 bg-gradient-to-br from-theme-white to-theme-cream dark:from-theme-black dark:to-theme-dark">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <h2
           className="text-4xl font-bold text-gray-900 mb-12"
@@ -319,36 +460,45 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 bg-theme-alice">
+    <section id="services" className="py-20 bg-gradient-to-b from-theme-white to-theme-cream/30 dark:from-theme-dark dark:to-theme-gray/30">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16" data-aos="fade-up">
-          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 bg-clip-text text-transparent">
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-accent-1 to-theme-accent-2 bg-clip-text text-transparent animate-gradient-x">
             Our Services
           </h2>
-          <p className="text-lg text-theme-periwinkle3/80 max-w-2xl mx-auto">
+          <p className="text-lg text-theme-text-dark dark:text-theme-text-light max-w-2xl mx-auto">
             Comprehensive IT solutions tailored to your business needs
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((s, i) => (
-            <div
+            <motion.div
               key={i}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-theme-lavender1/20"
-              data-aos="fade-up"
-              data-aos-delay={i * 150}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' }}
+              className="bg-white dark:bg-theme-dark p-8 rounded-2xl shadow-lg border border-theme-accent-1/10 dark:border-theme-accent-3/10 transition-all duration-300"
             >
               <div
-                className={`w-16 h-16 flex items-center justify-center rounded-lg bg-gradient-to-r ${s.color} text-white mb-6`}
+                className={`w-16 h-16 flex items-center justify-center rounded-lg bg-gradient-to-r from-theme-accent-${i+1} to-theme-accent-${i+1}/70 text-white mb-6`}
               >
                 {s.icon}
               </div>
-              <h3 className="text-xl font-bold text-theme-periwinkle3">{s.title}</h3>
-              <p className="mt-4 text-theme-periwinkle3/80">{s.description}</p>
-            </div>
+              <h3 className="text-xl font-bold text-theme-text-dark dark:text-theme-text-light">{s.title}</h3>
+              <p className="mt-4 text-theme-text-dark/80 dark:text-theme-text-light/80">{s.description}</p>
+              <motion.button 
+                whileHover={{ x: 5 }}
+                className="mt-6 flex items-center text-sm font-medium text-theme-accent-1 dark:text-theme-accent-3"
+              >
+                Learn more <ArrowRight className="ml-1 w-4 h-4" />
+              </motion.button>
+            </motion.div>
           ))}
-        </div>
-      </div>
-    </section>
+    </div>  
+    </div>
+  </section>
   );
 };
 
@@ -388,16 +538,22 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-theme-alice/50">
+    <section id="projects" className="py-20 bg-gradient-to-b from-theme-cream/30 to-theme-white dark:from-theme-gray/30 dark:to-theme-dark">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16" data-aos="fade-up">
-          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 bg-clip-text text-transparent animate-gradient-x">
+        <motion.div 
+          className="text-center mb-16" 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-accent-2 to-theme-accent-3 bg-clip-text text-transparent animate-gradient-x">
             Our Portfolio
           </h2>
-          <p className="text-lg text-theme-periwinkle3/80 max-w-2xl mx-auto">
+          <p className="text-lg text-theme-text-dark dark:text-theme-text-light max-w-2xl mx-auto">
             Explore our latest projects and see how we bring ideas to life
           </p>
-        </div>
+        </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((p, i) => (
             <motion.div
@@ -420,13 +576,13 @@ const Projects = () => {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="font-bold text-xl text-theme-periwinkle3">{p.title}</h3>
-                <p className="mt-2 text-theme-periwinkle3/80">{p.desc}</p>
+                <h3 className="font-bold text-xl text-theme-text-dark dark:text-theme-text-light">{p.title}</h3>
+                <p className="mt-2 text-theme-text-dark/80 dark:text-theme-text-light/80">{p.desc}</p>
                 <div className="mt-4 flex gap-2">
-                  <span className="px-3 py-1 bg-theme-lavender1/10 text-theme-jordy text-xs rounded-full">
+                  <span className="px-3 py-1 bg-theme-accent-1/10 text-theme-accent-1 text-xs rounded-full">
                     Web
                   </span>
-                  <span className="px-3 py-1 bg-theme-periwinkle1/10 text-theme-periwinkle3 text-xs rounded-full">
+                  <span className="px-3 py-1 bg-theme-accent-2/10 text-theme-accent-2 text-xs rounded-full">
                     {p.title.includes('Mobile') ? 'Mobile' : 'Design'}
                   </span>
                 </div>
@@ -473,39 +629,60 @@ const WhyChoose = () => {
   ];
   
   return (
-    <section id="why-choose-us" className="py-20 bg-gradient-to-br from-theme-alice to-theme-lavender1/30">
+    <section id="why-choose-us" className="py-20 bg-gradient-to-b from-theme-white to-theme-cream/30 dark:from-theme-dark dark:to-theme-gray/30">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16" data-aos="fade-up">
-          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 bg-clip-text text-transparent animate-gradient-x">
+        <motion.div 
+          className="text-center mb-16" 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-accent-3 to-theme-accent-4 bg-clip-text text-transparent animate-gradient-x">
             Why Choose Us?
           </h2>
-          <p className="text-lg text-theme-periwinkle3/80 max-w-2xl mx-auto">
+          <p className="text-lg text-theme-text-dark dark:text-theme-text-light max-w-2xl mx-auto">
             We are not just IT service providers, we are your strategic growth partners.
           </p>
-        </div>
+        </motion.div>
         
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16" data-aos="fade-up">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {stats.map((stat, i) => (
-            <div key={i} className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-theme-lavender1/20 text-center">
-              <div className="text-4xl font-bold text-theme-jordy mb-2">{stat.value}</div>
-              <div className="text-theme-periwinkle3/80">{stat.label}</div>
-            </div>
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -5, boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}
+              className="bg-white/80 dark:bg-theme-dark/80 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-theme-lavender1/20 dark:border-theme-accent-3/10 text-center"
+            >
+              <div className={`text-4xl font-bold bg-gradient-to-r from-theme-accent-${i+1} to-theme-accent-${(i+2)%4+1} bg-clip-text text-transparent mb-2`}>{stat.value}</div>
+              <div className="text-theme-periwinkle3/80 dark:text-theme-text-light">{stat.label}</div>
+            </motion.div>
           ))}
         </div>
         
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-8" data-aos="fade-right">
             {features.map((feature, i) => (
-              <div key={i} className="flex gap-4">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-theme-jordy/10 to-theme-periwinkle3/10 flex items-center justify-center text-theme-jordy">
+              <motion.div 
+                key={i} 
+                className="flex gap-4"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-theme-accent-1/10 to-theme-accent-2/10 flex items-center justify-center text-theme-accent-1">
                   {feature.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-theme-periwinkle3 mb-1">{feature.title}</h3>
-                  <p className="text-theme-periwinkle3/80">{feature.desc}</p>
+                  <h3 className="text-xl font-semibold text-theme-text-dark dark:text-theme-text-light mb-1">{feature.title}</h3>
+                  <p className="text-theme-text-dark/80 dark:text-theme-text-light/80">{feature.desc}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
           <div className="relative" data-aos="fade-left">
@@ -541,35 +718,56 @@ const WhyChoose = () => {
 // Testimonials
 const Testimonials = () => {
   const reviews = [
-    { name: "John Doe", feedback: "Excellent service and support!" },
+    { name: "John Doe", feedback: "Excellent service and support!", role: "CEO, TechStart" },
     {
       name: "Sarah Lee",
       feedback: "They delivered our app on time with amazing quality.",
+      role: "Marketing Director, GrowthCo"
     },
-    { name: "David Kim", feedback: "Best IT company for startups!" },
+    { name: "David Kim", feedback: "Best IT company for startups!", role: "Founder, InnovateLab" },
   ];
 
   return (
-    <section id="testimonials" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        <h2
-          className="text-4xl font-bold mb-12 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 bg-clip-text text-transparent animate-gradient-x"
-          data-aos="fade-up"
+    <section id="testimonials" className="py-20 bg-gradient-to-b from-theme-cream/30 to-theme-white dark:from-theme-gray/30 dark:to-theme-dark">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.div 
+          className="text-center mb-16" 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
         >
-          What Our Clients Say
-        </h2>
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-theme-accent-4 to-theme-accent-1 bg-clip-text text-transparent animate-gradient-x">
+            What Our Clients Say
+          </h2>
+          <p className="text-lg text-theme-text-dark dark:text-theme-text-light max-w-2xl mx-auto">
+            Hear from our satisfied clients about their experience working with us
+          </p>
+        </motion.div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {reviews.map((r, i) => (
-            <div
+            <motion.div
               key={i}
-              className="bg-theme-alice/20 p-6 rounded-xl shadow hover:shadow-lg border border-theme-lavender1/20"
-              data-aos="fade-up"
-              data-aos-delay={i * 150}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-white dark:bg-theme-dark p-6 rounded-xl shadow-sm hover:shadow-lg border border-theme-lavender1/20 dark:border-theme-accent-3/10"
             >
-              <Star className="text-theme-jordy mb-2" />
-              <p className="text-theme-periwinkle3 italic">"{r.feedback}"</p>
-              <h4 className="mt-4 font-bold text-theme-periwinkle3">{r.name}</h4>
-            </div>
+              <div className="flex items-center mb-4">
+                <Star className="text-theme-accent-2 mr-1" />
+                <Star className="text-theme-accent-2 mr-1" />
+                <Star className="text-theme-accent-2 mr-1" />
+                <Star className="text-theme-accent-2 mr-1" />
+                <Star className="text-theme-accent-2" />
+              </div>
+              <p className="text-theme-text-dark dark:text-theme-text-light italic mb-4">"{r.feedback}"</p>
+              <div className="border-t border-theme-lavender1/20 dark:border-theme-accent-3/10 pt-4">
+                <h4 className="font-bold text-theme-text-dark dark:text-theme-text-light">{r.name}</h4>
+                <p className="text-sm text-theme-text-dark/70 dark:text-theme-text-light/70">{r.role}</p>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

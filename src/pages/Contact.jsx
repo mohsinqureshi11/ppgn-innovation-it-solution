@@ -57,59 +57,59 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen pt-20 pb-16 bg-gradient-to-b from-theme-lavender1 via-theme-alice to-white animate-gradient-x">
+    <div className="min-h-screen pt-20 pb-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center mb-16" data-aos="fade-up">
-          <h1 className="text-4xl sm:text-5xl font-bold font-heading bg-gradient-to-r from-theme-jordy via-theme-purple to-theme-periwinkle1 bg-clip-text text-transparent animate-gradient-x mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold font-heading text-primary mb-4">
             Get In Touch!
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-text-secondary max-w-3xl mx-auto">
             Ready to transform your business with cutting-edge technology? Let's discuss your project and find the perfect solution.
           </p>
         </div>
 
         {/* Quick Contact Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
-          <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="100">
-            <div className="w-16 h-16 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 rounded-full flex items-center justify-center mx-auto mb-4 animate-gradient-x">
-              <Building className="w-8 h-8 text-white" />
+          <div className="text-center p-6 card bg-surface rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="100">
+            <div className="w-16 h-16 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Building className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="text-2xl font-bold text-theme-jordy mb-2">3+</h3>
-            <p className="text-gray-600">Office Locations</p>
+            <h3 className="text-2xl font-bold text-primary mb-2">3+</h3>
+            <p className="text-text-secondary">Office Locations</p>
           </div>
-          <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="200">
-            <div className="w-16 h-16 bg-gradient-to-r from-theme-purple to-theme-pink rounded-full flex items-center justify-center mx-auto mb-4 animate-gradient-x">
-              <Users className="w-8 h-8 text-white" />
+          <div className="text-center p-6 card bg-surface rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="200">
+            <div className="w-16 h-16 bg-secondary/10 dark:bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-secondary" />
             </div>
-            <h3 className="text-2xl font-bold text-theme-purple mb-2">50+</h3>
-            <p className="text-gray-600">Expert Team</p>
+            <h3 className="text-2xl font-bold text-secondary mb-2">50+</h3>
+            <p className="text-text-secondary">Expert Team</p>
           </div>
-          <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="300">
-            <div className="w-16 h-16 bg-gradient-to-r from-theme-periwinkle1 to-theme-periwinkle3 rounded-full flex items-center justify-center mx-auto mb-4 animate-gradient-x">
-              <MessageSquare className="w-8 h-8 text-white" />
+          <div className="text-center p-6 card bg-surface rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="300">
+            <div className="w-16 h-16 bg-accent/10 dark:bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MessageSquare className="w-8 h-8 text-accent" />
             </div>
-            <h3 className="text-2xl font-bold text-theme-periwinkle3 mb-2">24/7</h3>
-            <p className="text-gray-600">Support Available</p>
+            <h3 className="text-2xl font-bold text-accent mb-2">24/7</h3>
+            <p className="text-text-secondary">Support Available</p>
           </div>
-          <div className="text-center p-6 bg-white rounded-xl shadow-lg card-hover" data-aos="fade-up" data-aos-delay="400">
-            <div className="w-16 h-16 bg-gradient-to-r from-theme-yellow to-theme-orange rounded-full flex items-center justify-center mx-auto mb-4 animate-gradient-x">
-              <Clock className="w-8 h-8 text-white" />
+          <div className="text-center p-6 card bg-surface rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300" data-aos="fade-up" data-aos-delay="400">
+            <div className="w-16 h-16 bg-warning/10 dark:bg-warning/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Clock className="w-8 h-8 text-warning" />
             </div>
-            <h3 className="text-2xl font-bold text-theme-orange mb-2">&lt; 24hrs</h3>
-            <p className="text-gray-600">Response Time</p>
+            <h3 className="text-2xl font-bold text-warning mb-2">&lt; 24hrs</h3>
+            <p className="text-text-secondary">Response Time</p>
           </div>
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
           {/* Contact Form - Takes 2 columns */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-xl shadow-lg p-8" data-aos="fade-right">
-              <h2 className="text-2xl font-bold font-heading text-theme-jordy mb-6">Send us a Message</h2>
+            <div className="bg-surface rounded-xl shadow-lg p-8 border border-gray-200 dark:border-gray-700" data-aos="fade-right">
+              <h2 className="text-2xl font-bold font-heading text-primary mb-6">Send us a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="name" className="form-label">
                     Full Name *
                   </label>
                   <input
@@ -119,13 +119,13 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200"
+                    className="form-input"
                     placeholder="Your full name"
                   />
                 </div>
                 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="email" className="form-label">
                     Email Address *
                   </label>
                   <input
@@ -135,7 +135,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200"
+                    className="form-input"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -143,7 +143,7 @@ const Contact = () => {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="phone" className="form-label">
                     Phone Number
                   </label>
                   <input
@@ -152,13 +152,13 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200"
+                    className="form-input"
                     placeholder="+91 98765 43210"
                   />
                 </div>
                 
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="company" className="form-label">
                     Company Name
                   </label>
                   <input
@@ -167,14 +167,14 @@ const Contact = () => {
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200"
+                    className="form-input"
                     placeholder="Your company name"
                   />
                 </div>
               </div>
               
               <div>
-                <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="service" className="form-label">
                   Service Required
                 </label>
                 <select
@@ -182,7 +182,7 @@ const Contact = () => {
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200"
+                  className="form-input"
                 >
                   <option value="">Select a service</option>
                   {services.map((service) => (
@@ -192,7 +192,7 @@ const Contact = () => {
               </div>
               
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="message" className="form-label">
                   Message
                 </label>
                 <textarea
@@ -202,18 +202,20 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows="5"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-theme-jordy focus:border-theme-jordy transition-colors duration-200 resize-none"
+                  className="form-input resize-none"
                   placeholder="Tell us about your project or inquiry..."
                 />
               </div>
               
-              <button 
-                type="submit" 
-                className="w-full theme-button py-4 flex items-center justify-center gap-2 font-medium text-lg shadow-xl"
+              <motion.button 
+                type="submit"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full btn btn-primary py-4 flex items-center justify-center gap-2 font-medium text-lg"
               >
                 <Send className="w-5 h-5" />
                 Send Message
-              </button>
+              </motion.button>
             </form>
             </div>
           </div>
@@ -221,88 +223,94 @@ const Contact = () => {
           {/* Quick Contact Info */}
           <div className="space-y-6" data-aos="fade-left">
             {/* Quick Contact */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-bold font-heading text-theme-jordy mb-4">Quick Contact</h3>
+            <div className="card p-6">
+              <h3 className="text-lg font-bold font-heading text-primary mb-4">Quick Contact</h3>
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 rounded-full flex items-center justify-center flex-shrink-0 animate-gradient-x">
-                    <Phone className="w-5 h-5 text-white" />
+                  <div className="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">+91 22 1234 5678</p>
-                    <p className="text-sm text-gray-600">24/7 Support</p>
+                    <p className="font-medium text-text-primary">+91 22 1234 5678</p>
+                    <p className="text-sm text-text-secondary">24/7 Support</p>
                   </div>
                 </div>
                 
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-gradient-to-r from-theme-purple to-theme-pink rounded-full flex items-center justify-center flex-shrink-0 animate-gradient-x">
-                    <Mail className="w-5 h-5 text-white" />
+                  <div className="w-10 h-10 bg-secondary/10 dark:bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-secondary" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">info@ppgn-itsolution.com</p>
-                    <p className="text-sm text-gray-600">General Inquiries</p>
+                    <p className="font-medium text-text-primary">info@ppgn-itsolution.com</p>
+                    <p className="text-sm text-text-secondary">General Inquiries</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Social Media */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-bold font-heading text-theme-jordy mb-4">Follow Us</h3>
+            <div className="card p-6">
+              <h3 className="text-lg font-bold font-heading text-primary mb-4">Follow Us</h3>
               <div className="grid grid-cols-2 gap-3">
-                <a 
+                <motion.a 
                   href="#" 
-                  className="flex items-center space-x-2 p-3 bg-theme-jordy hover:bg-theme-periwinkle3 rounded-lg text-white transition-colors duration-200"
+                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-2 p-3 bg-primary/10 hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 rounded-lg text-primary dark:text-primary-light transition-colors duration-200"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
-                  <span className="text-sm">LinkedIn</span>
-                </a>
+                  <span className="text-sm font-medium">LinkedIn</span>
+                </motion.a>
                 
-                <a 
+                <motion.a 
                   href="#" 
-                  className="flex items-center space-x-2 p-3 bg-theme-purple hover:bg-theme-pink rounded-lg text-white transition-colors duration-200"
+                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-2 p-3 bg-secondary/10 hover:bg-secondary/20 dark:bg-secondary/20 dark:hover:bg-secondary/30 rounded-lg text-secondary dark:text-secondary-light transition-colors duration-200"
                   aria-label="Twitter"
                 >
                   <Twitter className="w-4 h-4" />
-                  <span className="text-sm">Twitter</span>
-                </a>
+                  <span className="text-sm font-medium">Twitter</span>
+                </motion.a>
                 
-                <a 
+                <motion.a 
                   href="#" 
-                  className="flex items-center space-x-2 p-3 bg-theme-pink hover:bg-theme-orange rounded-lg text-white transition-colors duration-200"
+                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-2 p-3 bg-accent/10 hover:bg-accent/20 dark:bg-accent/20 dark:hover:bg-accent/30 rounded-lg text-accent dark:text-accent-light transition-colors duration-200"
                   aria-label="Instagram"
                 >
                   <Instagram className="w-4 h-4" />
-                  <span className="text-sm">Instagram</span>
-                </a>
+                  <span className="text-sm font-medium">Instagram</span>
+                </motion.a>
 
-                <a 
+                <motion.a 
                   href="#" 
-                  className="flex items-center space-x-2 p-3 bg-gray-800 hover:bg-gray-900 rounded-lg text-white transition-colors duration-200"
+                  whileHover={{ y: -2 }}
+                  className="flex items-center space-x-2 p-3 bg-gray-800/10 hover:bg-gray-800/20 dark:bg-gray-200/10 dark:hover:bg-gray-200/20 rounded-lg text-gray-800 dark:text-gray-200 transition-colors duration-200"
                   aria-label="GitHub"
                 >
                   <Github className="w-4 h-4" />
-                  <span className="text-sm">GitHub</span>
-                </a>
+                  <span className="text-sm font-medium">GitHub</span>
+                </motion.a>
               </div>
             </div>
 
             {/* Business Hours */}
-            <div className="bg-gradient-to-r from-theme-jordy to-theme-purple rounded-xl p-6 text-white animate-gradient-x">
+            <div className="bg-gradient-to-r from-primary/90 to-primary/70 rounded-xl p-6 text-white">
               <h3 className="text-lg font-bold font-heading mb-4">Business Hours</h3>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span>Mon - Fri</span>
-                  <span>9:00 AM - 6:00 PM</span>
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between items-center">
+                  <span className="text-white/90">Mon - Fri</span>
+                  <span className="font-medium">9:00 AM - 6:00 PM</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Saturday</span>
-                  <span>10:00 AM - 4:00 PM</span>
+                <div className="h-px bg-white/20"></div>
+                <div className="flex justify-between items-center">
+                  <span className="text-white/90">Saturday</span>
+                  <span className="font-medium">10:00 AM - 4:00 PM</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Sunday</span>
-                  <span>Closed</span>
+                <div className="h-px bg-white/20"></div>
+                <div className="flex justify-between items-center">
+                  <span className="text-white/90">Sunday</span>
+                  <span className="font-medium">Closed</span>
                 </div>
               </div>
             </div>
@@ -312,58 +320,91 @@ const Contact = () => {
         {/* Office Locations */}
         <div className="mb-16">
           <div className="text-center mb-12" data-aos="fade-up">
-            <h2 className="text-3xl font-bold font-heading text-gradient mb-4">Our Office Locations</h2>
-            <p className="text-xl text-gray-600">Visit us at any of our convenient locations across India</p>
+            <h2 className="text-3xl font-bold font-heading text-primary mb-4">Our Office Locations</h2>
+            <p className="text-xl text-text-secondary">Visit us at any of our convenient locations across India</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {offices.map((office, index) => (
-              <div 
-                key={index}
-                className="bg-white rounded-xl shadow-lg p-8 card-hover border-l-4 border-theme-jordy"
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-              >
-                <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${
-                  index === 0 ? 'bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 animate-gradient-x' : index === 1 ? 'bg-gradient-to-r from-theme-purple to-theme-pink animate-gradient-x' : 'bg-gradient-to-r from-theme-pink to-theme-orange animate-gradient-x'
-                }`}>
-                  <Building className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold font-heading text-center mb-4 text-theme-jordy">{office.title}</h3>
-                <div className="space-y-3">
-                  <div className="flex items-start space-x-3">
-                    <MapPin className="w-5 h-5 text-gray-400 mt-1 flex-shrink-0" />
-                    <p className="text-gray-600 text-sm whitespace-pre-line">{office.address}</p>
+            {offices.map((office, index) => {
+              const borderColors = [
+                'border-l-primary',
+                'border-l-secondary',
+                'border-l-accent'
+              ];
+              const bgColors = [
+                'bg-primary/5 dark:bg-primary/10',
+                'bg-secondary/5 dark:bg-secondary/10',
+                'bg-accent/5 dark:bg-accent/10'
+              ];
+              
+              return (
+                <motion.div 
+                  key={index}
+                  whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                  className={`card p-8 border-l-4 ${borderColors[index % 3]} ${bgColors[index % 3]}`}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 100}
+                >
+                  <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${bgColors[index % 3].replace('bg-', 'bg-').replace('/5', '/20')}`}>
+                    <Building className={`w-8 h-8 ${
+                      index === 0 ? 'text-primary' : 
+                      index === 1 ? 'text-secondary' : 'text-accent'
+                    }`} />
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <Phone className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                    <p className="text-gray-600 text-sm">{office.phone}</p>
+                  <h3 className="text-xl font-bold font-heading text-center mb-4 text-primary">{office.title}</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-start space-x-3">
+                      <MapPin className="w-5 h-5 text-text-secondary mt-1 flex-shrink-0" />
+                      <p className="text-text-secondary text-sm whitespace-pre-line">{office.address}</p>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <Phone className="w-5 h-5 text-text-secondary/80 flex-shrink-0" />
+                      <a href={`tel:${office.phone.replace(/\D/g, '')}`} className="text-text-secondary text-sm hover:text-primary transition-colors">
+                        {office.phone}
+                      </a>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <Mail className="w-5 h-5 text-text-secondary/80 flex-shrink-0" />
+                      <a href={`mailto:${office.email}`} className="text-text-secondary text-sm hover:text-primary transition-colors break-all">
+                        {office.email}
+                      </a>
+                    </div>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <Mail className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                    <p className="text-gray-600 text-sm">{office.email}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
 
         {/* CTA Section */}
-        <div className="text-center bg-gradient-to-r from-theme-purple to-theme-pink rounded-2xl p-12 text-white animate-gradient-x" data-aos="fade-up">
-          <h2 className="text-3xl font-bold font-heading mb-4">Ready to Start Your Project?</h2>
-          <p className="text-xl mb-8 opacity-95 max-w-2xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center bg-gradient-to-r from-secondary to-primary rounded-2xl p-8 md:p-12 text-white"
+        >
+          <h2 className="text-2xl md:text-3xl font-bold font-heading mb-4">Ready to Start Your Project?</h2>
+          <p className="text-lg md:text-xl mb-8 opacity-95 max-w-2xl mx-auto">
             Let's discuss how PPGN IT Solution can help transform your business with innovative technology solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="theme-button px-8 py-4 text-lg shadow-xl">
+            <motion.button 
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="btn bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-medium"
+            >
               Schedule a Call
-            </button>
-            <button className="btn-outline border-white text-white hover:bg-white hover:text-theme-purple px-8 py-4 text-lg">
+            </motion.button>
+            <motion.button 
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="btn border-2 border-white text-white hover:bg-white/10 px-8 py-4 text-lg font-medium"
+            >
               View Portfolio
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

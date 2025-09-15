@@ -24,49 +24,49 @@ const Services = () => {
       category: "Web Development",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
       description: "A JavaScript library for building user interfaces with component-based architecture.",
-      gradient: "from-theme-jordy to-theme-periwinkle3"
+      gradient: "from-theme-sage to-theme-medium-sage"
     },
     {
       name: "Node.js",
       category: "Web Development", 
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
       description: "JavaScript runtime built on Chrome's V8 engine for server-side development.",
-      gradient: "from-theme-periwinkle1 to-theme-periwinkle3"
+      gradient: "from-theme-medium-sage to-theme-mint"
     },
     {
       name: "Python",
       category: "AI/ML",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
       description: "Versatile programming language perfect for AI, ML, and data science applications.",
-      gradient: "from-theme-alice to-theme-lavender1"
+      gradient: "from-theme-mint to-theme-cream"
     },
     {
       name: "TensorFlow",
       category: "AI/ML",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
       description: "Open-source machine learning framework for developing and training ML models.",
-      gradient: "from-theme-purple to-theme-pink"
+      gradient: "from-theme-dark-sage to-theme-sage"
     },
     {
       name: "AWS",
       category: "Cloud",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
       description: "Comprehensive cloud computing platform offering scalable infrastructure services.",
-      gradient: "from-theme-periwinkle1 to-theme-yellow"
+      gradient: "from-theme-sage to-theme-cream"
     },
     {
       name: "Docker",
       category: "Cloud",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
       description: "Containerization platform for developing, shipping, and running applications.",
-      gradient: "from-theme-jordy to-theme-periwinkle3"
+      gradient: "from-theme-sage to-theme-medium-sage"
     },
     {
       name: "React Native",
       category: "Mobile",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
       description: "Framework for building native mobile apps using React and JavaScript.",
-      gradient: "from-theme-jordy to-theme-purple"
+      gradient: "from-theme-dark-sage to-theme-mint"
     },
     {
       name: "Flutter",
@@ -80,28 +80,28 @@ const Services = () => {
       category: "Cloud",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
       description: "Container orchestration platform for automating deployment and scaling.",
-      gradient: "from-theme-periwinkle1 to-theme-periwinkle3"
+      gradient: "from-theme-medium-sage to-theme-mint"
     },
     {
       name: "MongoDB",
       category: "Web Development",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
       description: "NoSQL database program using JSON-like documents with optional schemas.",
-      gradient: "from-theme-alice to-theme-lavender1"
+      gradient: "from-theme-mint to-theme-cream"
     },
     {
       name: "Next.js",
       category: "Web Development",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
       description: "React framework with hybrid static & server rendering, and many more features.",
-      gradient: "from-theme-purple to-theme-periwinkle3"
+      gradient: "from-theme-dark-sage to-theme-medium-sage"
     },
     {
       name: "PyTorch",
       category: "AI/ML",
       image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
       description: "Machine learning library based on the Torch library for Python applications.",
-      gradient: "from-theme-purple to-theme-pink"
+      gradient: "from-theme-dark-sage to-theme-sage"
     }
   ];
 
@@ -141,7 +141,7 @@ const Services = () => {
   };
 
   return (
-    <div className="min-h-screen pt-20 pb-16 bg-gradient-to-b from-theme-jordy/90 via-theme-periwinkle3/80 to-theme-purple/90 text-white">
+    <div className="min-h-screen pt-20 pb-16 bg-gradient-to-b from-theme-sage/90 via-theme-medium-sage/80 to-theme-dark-sage/90 text-theme-white dark:text-theme-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <motion.div 
@@ -151,12 +151,12 @@ const Services = () => {
           transition={{ duration: 0.8 }}
         >
           <motion.h1 
-            className="text-5xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 animate-gradient-x bg-clip-text text-transparent"
+            className="text-5xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-theme-dark-sage to-theme-sage animate-gradient-x bg-clip-text text-transparent"
             whileHover={{ scale: 1.02 }}
           >
             Our Services & Technologies
           </motion.h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-theme-dark/80 dark:text-theme-cream/80 max-w-3xl mx-auto leading-relaxed">
             Comprehensive IT solutions powered by cutting-edge technologies
           </p>
         </motion.div>
@@ -169,7 +169,7 @@ const Services = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <div className="flex items-center justify-center mb-8">
-            <Filter className="w-6 h-6 text-blue-400 mr-3" />
+            <Filter className="w-6 h-6 text-theme-mint mr-3" />
             <h2 className="text-2xl font-bold text-white">Filter by Category</h2>
           </div>
           
@@ -180,7 +180,7 @@ const Services = () => {
                 onClick={() => setActiveCategory(category)}
                 className={`px-6 py-3 rounded-2xl font-semibold transition-all duration-300 ${
                   activeCategory === category
-                    ? 'bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 animate-gradient-x text-white shadow-lg'
+                    ? 'bg-gradient-to-r from-theme-sage to-theme-medium-sage animate-gradient-x text-theme-white shadow-glass'
                     : 'bg-white/10 text-gray-300 hover:bg-white/20 hover:text-white'
                 }`}
                 whileHover={{ scale: 1.05 }}
@@ -243,7 +243,7 @@ const Services = () => {
 
                 {/* Technology Info */}
                 <motion.h3 
-                  className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors"
+                  className="text-xl font-bold text-theme-white dark:text-theme-cream mb-3 group-hover:text-theme-mint transition-colors"
                   whileHover={{ scale: 1.05 }}
                 >
                   {tech.name}
@@ -256,7 +256,7 @@ const Services = () => {
                   {tech.category}
                 </motion.div>
                 
-                <p className="text-gray-300 text-sm leading-relaxed">
+                <p className="text-theme-dark/80 dark:text-theme-cream/80 text-sm leading-relaxed">
                   {tech.description}
                 </p>
 
@@ -284,10 +284,10 @@ const Services = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-theme-jordy to-theme-periwinkle3 animate-gradient-x bg-clip-text text-transparent">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-theme-dark-sage to-theme-sage animate-gradient-x bg-clip-text text-transparent">
               Our Core Services
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-xl text-theme-dark/80 dark:text-theme-cream/80 max-w-3xl mx-auto">
               End-to-end solutions for your digital transformation journey
             </p>
           </motion.div>

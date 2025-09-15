@@ -1,27 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --color-theme-alice: #F0F8FF;
-    --color-theme-jordy: #7EB6FF;
-    --color-theme-periwinkle1: #CCCCFF;
-    --color-theme-periwinkle2: #AAAAFF;
-    --color-theme-periwinkle3: #8888FF;
-    --color-theme-lavender1: #E6E6FA;
-    --color-theme-lavender2: #D8BFD8;
-    --color-theme-purple: #9370DB;
-    --color-theme-pink: #FF69B4;
-    --color-theme-orange: #FFA500;
-    --color-theme-yellow: #FFD700;
+    /* Theme colors */
+    --color-primary: 51, 60, 131;     /* #333C83 - Dark Blue */
+    --color-secondary: 242, 74, 114;  /* #F24A72 - Pink/Red */
+    --color-accent: 253, 175, 117;    /* #FDAF75 - Orange */
+    --color-highlight: 234, 234, 127; /* #EAEA7F - Yellow */
+    --color-background: 254, 254, 254; /* #FEFEFE - Clean White */
+    --color-surface: 255, 255, 255;   /* #FFFFFF - White */
+    --color-text-primary: 31, 41, 55;  /* #1F2937 - Dark Gray */
+    --color-text-secondary: 75, 85, 99; /* #4B5563 - Gray 600 */
+    --color-border: 229, 231, 235;    /* #E5E7EB - Gray 200 */
+    --color-success: 16, 185, 129;    /* #10B981 - Emerald 500 */
+    --color-warning: 245, 158, 11;    /* #F59E0B - Amber 500 */
+    --color-danger: 239, 68, 68;      /* #EF4444 - Red 500 */
+    --color-info: 59, 130, 246;       /* #3B82F6 - Blue 500 */
+
+    /* For backward compatibility */
+    --color-theme-black: 18, 18, 18;  /* #121212 */
+    --color-theme-dark: 30, 30, 30;   /* #1E1E1E */
+    --color-theme-gray: 45, 45, 45;   /* #2D2D2D */
+    --color-theme-light-gray: 61, 61, 61; /* #3D3D3D */
+    --color-theme-white: 255, 255, 255; /* #FFFFFF */
+    --color-theme-off-white: 245, 245, 245; /* #F5F5F5 */
+    --color-theme-sage: 122, 140, 133; /* #7A8C85 */
+    --color-theme-medium-sage: 181, 201, 184; /* #B5C9B8 */
+    --color-theme-mint: 213, 225, 205; /* #D5E1CD */
+    --color-theme-cream: 234, 231, 217; /* #EAE7D9 */
+    
+    /* Additional complementary colors */
+    --color-theme-dark-sage: #5A6B63;
+    --color-theme-light-mint: #E5F0E0;
+  }
+  
+  /* Font imports */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+  
+  body {
+    @apply font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300;
   }
 }
 
 /* === Custom Animations === */
 @keyframes blob {
-  0%,
-  100% {
+  0%, 100% {
     transform: translate(0px, 0px) scale(1);
   }
   33% {
@@ -32,16 +59,51 @@
   }
 }
 
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoom-in {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 .animate-blob {
   animation: blob 7s infinite;
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+.animate-fade-in {
+  animation: fade-in 0.5s ease-in-out;
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+.animate-slide-up {
+  animation: slide-up 0.5s ease-in-out;
+}
+
+.animate-zoom-in {
+  animation: zoom-in 0.5s ease-in-out;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-800 {
+  animation-delay: 0.8s;
 }
 
 /* === Scrollbar Hide === */
@@ -68,6 +130,15 @@
   animation: gradient-x 8s ease infinite;
 }
 
+/* === Glassmorphism Effects === */
+.glass {
+  @apply backdrop-blur-md bg-white/10 border border-white/20;
+}
+
+.glass-dark {
+  @apply backdrop-blur-md bg-black/10 border border-black/20;
+}
+
 /* === Glow Effects === */
 .glow-effect {
   position: relative;
@@ -77,7 +148,7 @@
   content: '';
   position: absolute;
   inset: -5px;
-  background: linear-gradient(45deg, var(--color-theme-purple), var(--color-theme-pink), var(--color-theme-orange));
+  background: linear-gradient(45deg, rgb(var(--color-primary)), rgb(var(--color-accent)), rgb(var(--color-highlight)));
   filter: blur(15px);
   opacity: 0;
   z-index: -1;
@@ -99,18 +170,18 @@
 
 /* === Card Styles === */
 .theme-card {
-  @apply relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md shadow-xl border border-white/20 transition-all duration-300;
+  @apply relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md shadow-card border border-white/20 transition-all duration-300;
 }
 
 .theme-card-hover {
-  @apply hover:shadow-theme-purple/30 hover:border-theme-lavender1/50;
+  @apply hover:shadow-card-hover hover:border-primary-200/50;
 }
 
 /* === Button Styles === */
 .theme-button {
-  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-gradient-to-r from-theme-periwinkle1 to-theme-jordy text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1;
+  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 text-white font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1;
 }
 
 .theme-button-outline {
-  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-transparent border border-theme-jordy text-theme-jordy font-medium shadow-md hover:shadow-lg hover:bg-theme-jordy/10 transition-all duration-300;
+  @apply relative overflow-hidden px-6 py-3 rounded-lg bg-transparent border border-primary-500 text-primary-500 font-medium shadow-md hover:shadow-lg hover:bg-primary-500/10 transition-all duration-300;
 }
